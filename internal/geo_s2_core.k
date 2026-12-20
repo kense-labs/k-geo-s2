@@ -1,4 +1,4 @@
-namespace core;
+namespace geo_s2_core;
 
 import std;
 

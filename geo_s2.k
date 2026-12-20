@@ -1,7 +1,7 @@
 namespace geo_s2;
 
 import std;
-import .internal.core;
+import .internal.geo_s2_core;
 
 struct S2Cell {
     ok:          bool = false,
@@ -25,13 +25,13 @@ fn sphere_index(lat_e4: i64, lon_e4: i64, level: i64) -> S2Cell {
     if level < 0 || level > 15 {
         return S2Cell { ok: false, rc: 2, .. };
     }
-    let face = core::sphere_face(lat_e4, lon_e4);
+    let face = geo_s2_core::sphere_face(lat_e4, lon_e4);
     var grid: i64 = 1;
     let eff = if level > 8 { 8 } else { level };
     for i in 0..eff { grid = grid * 2; }
     let gx = ((lon_e4 + 1800000) * grid) / 3600001;
     let gy = ((lat_e4 + 900000) * grid) / 1800001;
-    let h = core::hilbert_xy2d(grid, gx, gy);
+    let h = geo_s2_core::hilbert_xy2d(grid, gx, gy);
     let cid = (face + 1) * 100000000 + level * 1000000 + h;
     return S2Cell { ok: true, rc: 0, face: face, level: level, hilbert_pos: h, cell_id: cid };
 }
