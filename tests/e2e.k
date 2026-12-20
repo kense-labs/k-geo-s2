@@ -11,5 +11,10 @@ fn main() {
 
     let am = geo_s2::sphere_index(0, 1790000, 4);
     assert(am.ok && am.face == 3 && am.cell_id != n.cell_id);
+
+    let b1 = geo_s2::sphere_index(950000, 0, 4);
+    assert(!b1.ok && b1.rc == 1);
+    assert(geo_s2::s2_diagnostic(0) == "ok");
+    assert(geo_s2::s2_diagnostic(1) == "invalid_wgs84_coordinate");
     print("E2E OK");
 }

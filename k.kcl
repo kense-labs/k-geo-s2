@@ -1,6 +1,6 @@
 package {
     name = "geo_s2"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1808 K 球面网格索引 (行业与生态 / 地理空间)"
