@@ -1,6 +1,6 @@
 # k-geo-s2
 
-K1808 · 球面网格索引 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1808 · 球面网格索引 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 S2 球面立方体投影与希尔伯特曲线网格索引，实现 6 个立方体面分类、级联希尔伯特编码与 0..15 层级校验。
 
@@ -11,7 +11,7 @@ S2 球面立方体投影与希尔伯特曲线网格索引，实现 6 个立方�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import geo_s2;`：
 
 ```sh
-k add kense-labs/k-geo-s2 --version "^0.1.0"
+k add kense-labs/k-geo-s2 --version "^0.1.1"
 k lock
 k audit
 ```
