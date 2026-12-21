@@ -2,7 +2,7 @@ namespace geo_s2_core;
 
 import std;
 
-fn sphere_face(lat_e4: i64, lon_e4: i64) -> i64 {
+inline fn sphere_face(lat_e4: i64, lon_e4: i64) -> i64 {
     if lat_e4 > 450000 { return 2; } // +Z north cap
     if lat_e4 < -450000 { return 5; } // -Z south cap
     if lon_e4 >= -450000 && lon_e4 < 450000 { return 0; } // +X
@@ -11,7 +11,7 @@ fn sphere_face(lat_e4: i64, lon_e4: i64) -> i64 {
     return 3; // -X antimeridian
 }
 
-fn hilbert_xy2d(n: i64, x0: i64, y0: i64) -> i64 {
+inline fn hilbert_xy2d(n: i64, x0: i64, y0: i64) -> i64 {
     var x = x0;
     var y = y0;
     var d: i64 = 0;
